@@ -77,26 +77,10 @@
       font-display: swap;
     }
 
-    @font-face {
-      font-family: "DM Serif Display";
-      src: url("../assets/fonts/dm-serif-display.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "DM Serif Display";
-      src: url("../assets/fonts/dm-serif-display-italic.woff2") format("woff2");
-      font-style: italic;
-      font-weight: 400;
-      font-display: swap;
-    }
-
     :root {
       color-scheme: dark;
       --ink: #fff4e5;
       --muted: #f0dfc8;
-      --line: #f0dfc85c;
     }
 
     * { box-sizing: border-box; }
@@ -121,7 +105,6 @@
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-rows: 1fr auto;
       justify-items: center;
       min-block-size: 100vh;
       min-block-size: 100svh;
@@ -147,8 +130,8 @@
     .poster::before {
       z-index: -1;
       background:
-        radial-gradient(ellipse var(--veil-width) 67% at 50% 48%, #21160ed9 16%, #21160eb8 49%, #21160e59 77%, #21160e00 100%),
-        linear-gradient(180deg, #21160e55, #21160e2b 30%, #21160e35 70%, #21160ea6);
+        radial-gradient(ellipse var(--veil-width) 67% at 50% 48%, #21160eb8 12%, #21160e94 45%, #21160e35 75%, #21160e00 100%),
+        linear-gradient(180deg, #21160e55, #21160e2b 30%, #21160e35 70%, #21160e50);
       content: "";
     }
 
@@ -177,7 +160,7 @@
     .details {
       align-self: center;
       inline-size: min(100%, 36rem);
-      padding-block: clamp(1.5rem, 5svh, 3rem) 1rem;
+      padding-block: clamp(1rem, 3svh, 2rem);
     }
 
     h1 { margin: 0 0 clamp(1rem, 3.5svh, 1.9rem); }
@@ -190,20 +173,14 @@
       margin-inline: auto;
     }
 
-    .tagline {
-      margin: 0 0 clamp(1.1rem, 4.2svh, 2.2rem);
-      color: #f7ddbc;
-      font: italic 400 clamp(1.2rem, 4.8vw, 1.65rem)/1.2 "DM Serif Display", Georgia, serif;
-      text-wrap: balance;
-    }
-
     .phone {
       display: inline-flex;
       align-items: center;
       gap: .5rem;
       min-block-size: 2.75rem;
       margin-block-start: .35rem;
-      font: 400 clamp(1.4rem, 5.4vw, 1.8rem)/1.1 "DM Serif Display", Georgia, serif;
+      font-size: clamp(.95rem, 2.8vw, 1.06rem);
+      font-weight: 650;
       white-space: nowrap;
     }
 
@@ -212,12 +189,9 @@
       place-items: center;
       inline-size: 2.75rem;
       block-size: 2.75rem;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: #261b1338;
     }
 
-    .icon-link:hover { background: #241710c9; }
+    .icon-link:hover { color: #fff; }
 
     .locations, .social {
       margin: 0;
@@ -225,36 +199,21 @@
       list-style: none;
     }
 
-    .locations {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .locations li { display: grid; }
-
-    .locations li + li { border-inline-start: 1px solid var(--line); }
-
     .location {
-      display: grid;
-      grid-template-rows: 1rem 1fr auto;
+      display: inline-flex;
       align-items: center;
-      justify-items: center;
-      gap: .23rem;
+      justify-content: center;
+      gap: .45rem;
       min-block-size: 2.75rem;
-      padding: .18rem clamp(.35rem, 2.4vw, 1rem);
+      padding-block: .2rem;
       color: var(--muted);
-      font-size: .8125rem;
-      line-height: 1.35;
+      font-size: clamp(.875rem, 2.35vw, 1rem);
+      line-height: 1.4;
     }
 
-    .city {
-      color: var(--ink);
-      font-size: clamp(.84rem, 2.35vw, 1rem);
-      font-weight: 700;
-      text-wrap: balance;
-    }
+    .location svg { flex: none; }
 
-    .location:hover, .phone:hover, .privacy:hover {
+    .location:hover, .phone:hover {
       text-decoration: underline;
       text-underline-offset: .21em;
     }
@@ -266,22 +225,13 @@
       margin-block-start: .75rem;
     }
 
-    .privacy {
-      display: grid;
-      place-items: center;
-      min-block-size: 2.75rem;
-      padding-inline: .5rem;
-      color: var(--muted);
-      font-size: .75rem;
-    }
-
     @media (max-aspect-ratio: 1/1) {
       .photo img { object-position: 57% center; }
 
       .poster::before {
         background:
-          radial-gradient(ellipse 118% 59% at 50% 48%, #21160ed9 12%, #21160eb8 50%, #21160e42 79%, #21160e00 100%),
-          linear-gradient(180deg, #21160e43, #21160e1f 32%, #21160e28 71%, #21160eb5);
+          radial-gradient(ellipse 118% 59% at 50% 48%, #21160eb8 12%, #21160e9c 46%, #21160e35 77%, #21160e00 100%),
+          linear-gradient(180deg, #21160e43, #21160e1f 32%, #21160e28 71%, #21160e50);
       }
     }
 
@@ -290,19 +240,9 @@
     }
 
     @media (orientation: landscape) and (max-height: 28rem) {
-      .details { padding-block: .2rem 0; }
+      .details { padding-block: .65rem; }
       h1 { margin-block-end: .55rem; }
       h1 img { inline-size: min(100%, 20rem); }
-      .tagline { margin-block-end: .6rem; font-size: 1.18rem; }
-      .location {
-        grid-template-columns: 1rem minmax(0, max-content);
-        grid-template-rows: auto auto;
-        justify-content: center;
-        column-gap: .35rem;
-      }
-
-      .location svg { grid-row: span 2; }
-      .location span { grid-column: 2; }
       .social { margin-block-start: .3rem; }
     }
   </style>
@@ -316,7 +256,6 @@
 
     <div class="details">
       <h1><img src="../assets/img/logo-light.svg" alt="Arya Fitness Studio" width="512" height="137"></h1>
-      <p class="tagline">Flessibilità, forza e benessere.</p>
 
       <nav aria-label="Indicazioni per le sedi">
         <ul class="locations" role="list">
@@ -325,8 +264,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
               </svg>
-              <span class="city">San Michele al Tagliamento</span>
-              <span>Via dell’Industria 9</span>
+              <span>Via dell’Industria 9, San Michele al Tagliamento</span>
             </a>
           </li>
           <li id="portogruaro">
@@ -334,8 +272,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
               </svg>
-              <span class="city">Portogruaro</span>
-              <span>Via Canaletto 3A</span>
+              <span>Via Canaletto 3A, Portogruaro</span>
             </a>
           </li>
         </ul>
@@ -366,8 +303,6 @@
         </li>
       </ul>
     </div>
-
-    <a class="privacy" href="../privacy/">Privacy e cookie</a>
   </main>
 </body>
 </html>
