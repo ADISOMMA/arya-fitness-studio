@@ -6,14 +6,14 @@
   <title>Arya Fitness Studio | Sedi e contatti</title>
   <meta name="description" content="Indirizzi e contatti di Arya Fitness Studio a San Michele al Tagliamento e Portogruaro.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#e8d8bc">
+  <meta name="theme-color" content="#f7efe5">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Arya Fitness Studio | Sedi e contatti">
   <meta property="og:description" content="Indirizzi e contatti delle sedi di San Michele al Tagliamento e Portogruaro.">
   <meta property="og:url" content="https://adisomma.github.io/arya-fitness-studio/volantino/">
-  <meta property="og:image" content="https://adisomma.github.io/arya-fitness-studio/assets/img/sala-ampia.webp">
-  <meta property="og:image:alt" content="La sala Pilates di Arya Fitness Studio">
+  <meta property="og:image" content="https://adisomma.github.io/arya-fitness-studio/assets/img/reformer-editoriale.webp">
+  <meta property="og:image:alt" content="Dettaglio illustrativo di un Reformer Pilates">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <style>
     @font-face {
@@ -23,40 +23,57 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "DM Serif Display";
+      src: url("../assets/fonts/dm-serif-display.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f7efe5;
+      --ink: #32221a;
+      --muted: #624839;
+      --accent: #784b35;
+      --line: #d7c2ae;
+      --inset: clamp(.65rem, 1.35vw, 1.4rem);
+    }
+
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: #e8d8bc;
-      color: #432a20;
-      font: 500 1rem/1.5 Manrope, system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 1rem/1.45 Manrope, system-ui, sans-serif;
     }
 
-    a { color: inherit; }
+    a { color: inherit; text-decoration: none; }
 
     a:focus-visible {
-      outline: 2px solid #6a402b;
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
-      border-radius: .25rem;
+      border-radius: .2rem;
     }
 
     .poster {
-      position: relative;
-      isolation: isolate;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto minmax(11rem, 1fr);
+      grid-template-columns: minmax(21rem, 5fr) minmax(0, 7fr);
+      grid-template-rows: 1fr auto;
+      grid-template-areas:
+        "details photo"
+        "privacy photo";
       min-block-size: 100vh;
       min-block-size: 100svh;
-      overflow: clip;
-      background: radial-gradient(ellipse at 75% 14%, #fff3da, #e8d8bc 50%, #c6b294 100%);
-      text-align: center;
     }
 
     .photo {
+      grid-area: photo;
       position: relative;
-      grid-area: 2 / 1;
-      margin-block-start: -2rem;
+      margin: var(--inset) var(--inset) var(--inset) 0;
+      overflow: hidden;
+      border-radius: .25rem;
+      background: #ad8260;
     }
 
     .photo img {
@@ -65,41 +82,58 @@
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
-      object-position: 54% 62%;
-      mask-image: linear-gradient(to bottom, transparent, #000 clamp(4rem, 12vh, 7rem));
+      object-position: 64% center;
     }
 
     .details {
-      position: relative;
-      z-index: 1;
-      grid-area: 1 / 1;
+      grid-area: details;
+      align-self: center;
       justify-self: center;
-      inline-size: min(100%, 41rem);
-      padding: clamp(1.3rem, 4.8svh, 3.5rem) .875rem .5rem;
+      inline-size: min(100%, 29rem);
+      padding: clamp(1.8rem, 6svh, 4.5rem) clamp(1.15rem, 3.2vw, 2.5rem) 1rem;
     }
 
-    h1 { margin: 0 0 .85rem; }
+    h1 { margin: 0 0 clamp(1.4rem, 6svh, 3.1rem); }
 
     h1 img {
       display: block;
-      inline-size: clamp(13rem, 63vw, 21rem);
-      max-inline-size: 100%;
+      inline-size: min(100%, 21rem);
       block-size: auto;
-      margin-inline: auto;
-      filter: invert(17%) sepia(24%) saturate(1046%) hue-rotate(331deg) brightness(94%) contrast(89%);
     }
 
-    .booking { margin-block-end: .6rem; }
+    .booking { margin-block-end: 1.2rem; }
 
     .booking-label {
-      margin: 0;
+      margin: 0 0 .22rem;
+      color: var(--muted);
       font-size: .6875rem;
       font-weight: 800;
       letter-spacing: .13em;
       text-transform: uppercase;
     }
 
-    .booking .contact { font-size: clamp(1.1rem, 4.6vw, 1.35rem); }
+    .contact {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-block-size: 2.75rem;
+    }
+
+    .contact svg, .location > svg { flex: none; color: var(--accent); }
+
+    .booking .contact {
+      gap: .65rem;
+      font: 400 clamp(1.55rem, 3.2vw, 2.15rem)/1.1 "DM Serif Display", Georgia, serif;
+      white-space: nowrap;
+    }
+
+    .booking .contact svg {
+      inline-size: 2.1rem;
+      block-size: 2.1rem;
+      padding: .5rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
 
     .locations, .social {
       margin: 0;
@@ -107,63 +141,43 @@
       list-style: none;
     }
 
-    .locations {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .locations { border-block: 1px solid var(--line); }
 
-    .locations li + li { border-inline-start: 1px solid #68413140; }
+    .locations li + li { border-block-start: 1px solid var(--line); }
 
     .location {
       display: grid;
-      grid-template-columns: 1.125rem minmax(0, 1fr);
+      grid-template-columns: 1.15rem minmax(0, 1fr) 1.05rem;
       align-items: center;
-      column-gap: .45rem;
-      inline-size: fit-content;
-      min-block-size: 2.75rem;
-      margin-inline: auto;
-      padding-inline-end: 1.575rem;
+      column-gap: .7rem;
+      min-block-size: 3.4rem;
+      padding: .45rem .15rem;
     }
 
-    .location-name {
-      font-weight: 800;
-      line-height: 1.3;
-    }
+    .location .location-name { display: block; font-size: .9375rem; font-weight: 800; }
 
-    .street {
-      grid-column: 2;
-      font-size: .875rem;
-    }
+    .location .street { display: block; color: var(--muted); font-size: .875rem; }
 
-    .location, .contact, .social a, .privacy { text-decoration: none; }
-
-    .location:hover .street, .contact:hover, .privacy:hover {
+    .location:hover .location-name, .contact:hover, .privacy:hover {
       text-decoration: underline;
-      text-underline-offset: .2em;
+      text-underline-offset: .21em;
     }
 
     .direct {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: .15rem .8rem;
-      margin-block-start: .55rem;
+      justify-content: space-between;
+      gap: 0 .75rem;
+      margin-block-start: .7rem;
     }
 
-    .contact {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      min-block-size: 2.75rem;
-      font-size: .875rem;
-      font-weight: 700;
-    }
+    .direct .contact { font-size: .8125rem; }
 
     .social {
       display: flex;
-      justify-content: center;
-      gap: .25rem;
+      gap: .3rem;
+      color: var(--accent);
     }
 
     .social a {
@@ -171,96 +185,93 @@
       place-items: center;
       inline-size: 2.75rem;
       block-size: 2.75rem;
-      border: 1px solid #68413159;
+      border: 1px solid var(--line);
       border-radius: 50%;
-      background: #fff8ed40;
     }
 
-    .social a:hover { background: #fff8ed; }
+    .social a:hover { background: #eddece; }
 
     .privacy {
-      position: relative;
-      grid-area: 2 / 1;
+      grid-area: privacy;
       place-self: end center;
       display: grid;
       place-items: center;
       min-block-size: 2.75rem;
-      margin-block-end: .65rem;
+      margin-block-end: .4rem;
       padding-inline: .8rem;
       border-radius: 2rem;
-      background: #fff8edf0;
-      font-size: .75rem;
-      font-weight: 700;
+      color: var(--muted);
+      font-size: .6875rem;
     }
 
-    @media (max-width: 33rem) {
-      .locations {
-        grid-template-columns: 1fr;
-        gap: .3rem;
-      }
-
-      .locations li + li { border-inline-start: 0; }
-
-      .photo img { object-position: 54% bottom; }
-    }
-
-    @media (min-width: 43rem) and (min-aspect-ratio: 2/1),
-           (min-width: 35rem) and (min-aspect-ratio: 7/4) and (max-height: 30rem) {
+    @media (max-aspect-ratio: 1/1), (max-width: 39rem) {
       .poster {
-        grid-template-columns: minmax(15rem, .85fr) minmax(0, 1.15fr);
-        grid-template-rows: minmax(18rem, 1fr);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(clamp(8rem, 25svh, 16rem), 1fr);
+        grid-template-areas:
+          "details"
+          "photo";
       }
 
-      .details {
-        align-self: center;
-        padding-block: 1.5rem;
+      .details { padding-block: clamp(1.5rem, 4.75svh, 3.4rem) 1rem; }
+
+      h1 { margin-block-end: 1.3rem; }
+
+      h1 img {
+        inline-size: clamp(12rem, 57vw, 17rem);
+        margin-inline: auto;
       }
 
-      .locations {
-        grid-template-columns: 1fr;
-        gap: .3rem;
-      }
+      .booking { text-align: center; margin-block-end: .8rem; }
 
-      .locations li + li { border-inline-start: 0; }
+      .photo { margin: 0 var(--inset) var(--inset); }
 
-      .photo {
-        grid-area: 1 / 2;
-        margin-block-start: 0;
-        margin-inline-start: -2rem;
-      }
-
-      .photo img {
-        object-position: center 60%;
-        mask-image: linear-gradient(to right, transparent, #000 clamp(4rem, 8vw, 9rem));
-      }
+      .photo img { object-position: 65% 45%; }
 
       .privacy {
-        grid-area: 1 / 2;
-        place-self: end;
-        margin-inline-end: .65rem;
+        z-index: 1;
+        grid-area: photo;
+        margin-block-end: calc(var(--inset) + .4rem);
+        background: var(--paper);
       }
     }
 
-    @media (min-width: 35rem) and (min-aspect-ratio: 7/4) and (max-height: 25rem) {
-      .details { padding-block: .65rem; }
-      h1 { margin-block-end: .55rem; }
-      h1 img { inline-size: 11.5rem; }
-      .booking { margin-block-end: .25rem; }
-      .locations { gap: .1rem; }
-      .direct { margin-block-start: .25rem; }
+    @media (orientation: landscape) and (min-width: 35rem) and (max-height: 28rem) {
+      .poster {
+        grid-template-columns: minmax(17rem, 5fr) minmax(0, 6fr);
+        grid-template-rows: 1fr;
+        grid-template-areas: "details photo";
+      }
+
+      .details { padding-block: .9rem; }
+      h1 { margin-block-end: .6rem; }
+      h1 img { inline-size: min(100%, 13rem); margin-inline: 0; }
+      .booking { text-align: start; margin-block-end: .45rem; }
+      .location { min-block-size: 2.75rem; padding-block: .25rem; }
+      .direct { margin-block-start: .35rem; }
+      .photo { margin: var(--inset) var(--inset) var(--inset) 0; }
+
+      .privacy {
+        z-index: 1;
+        grid-area: photo;
+        margin-block-end: calc(var(--inset) + .4rem);
+        background: var(--paper);
+      }
     }
 
-    @media (min-width: 35rem) and (max-width: 42rem) and (min-aspect-ratio: 7/4) and (max-height: 30rem) {
-      .poster { grid-template-columns: min(22rem, 63%) minmax(0, 1fr); }
+    @media (orientation: landscape) and (min-width: 35rem) and (max-width: 42rem) and (max-height: 28rem) {
+      .poster { grid-template-columns: min(21rem, 60%) minmax(0, 1fr); }
+      .details { padding: .6rem 1rem; }
+      h1 img { inline-size: min(100%, 11rem); }
+      .direct { column-gap: .35rem; }
     }
   </style>
 </head>
 <body>
   <main class="poster">
-    <picture class="photo">
-      <source media="(min-aspect-ratio: 1/1) and (min-width: 42rem), (min-aspect-ratio: 1/1) and (min-height: 31rem)" srcset="../assets/img/sala-ampia.webp">
-      <img src="../assets/img/hero.webp" alt="" width="1200" height="1240" fetchpriority="high">
-    </picture>
+    <div class="photo">
+      <img src="../assets/img/reformer-editoriale.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    </div>
 
     <div class="details">
       <h1><img src="../assets/img/logo-ink.svg" alt="Arya Fitness Studio" width="512" height="137"></h1>
@@ -281,8 +292,13 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
             </svg>
-            <span class="location-name">San Michele al Tagliamento</span>
-            <span class="street">Via dell’Industria 9</span>
+            <span>
+              <span class="location-name">San Michele al Tagliamento</span>
+              <span class="street">Via dell’Industria 9</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
           </a>
         </li>
         <li>
@@ -290,8 +306,13 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
             </svg>
-            <span class="location-name">Portogruaro</span>
-            <span class="street">Via Canaletto 3A</span>
+            <span>
+              <span class="location-name">Portogruaro</span>
+              <span class="street">Via Canaletto 3A</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
           </a>
         </li>
       </ul>
