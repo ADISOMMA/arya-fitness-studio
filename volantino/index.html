@@ -29,6 +29,7 @@
         "name": "Arya Fitness Studio",
         "url": "https://aryafitnessstudio.com/",
         "telephone": "+393518854534",
+        "email": "info@aryafitnessstudio.com",
         "sameAs": [
           "https://www.instagram.com/aryafitnessstudio/",
           "https://www.facebook.com/aryafitnessstudio/"
@@ -40,6 +41,7 @@
         "name": "Arya Fitness Studio San Michele al Tagliamento",
         "parentOrganization": { "@id": "https://aryafitnessstudio.com/#organization" },
         "telephone": "+393518854534",
+        "email": "info@aryafitnessstudio.com",
         "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE",
         "address": {
           "@type": "PostalAddress",
@@ -56,6 +58,7 @@
         "name": "Arya Fitness Studio Portogruaro",
         "parentOrganization": { "@id": "https://aryafitnessstudio.com/#organization" },
         "telephone": "+393518854534",
+        "email": "info@aryafitnessstudio.com",
         "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Via+Canaletto+3A,+30026+Portogruaro+VE",
         "address": {
           "@type": "PostalAddress",
@@ -184,6 +187,17 @@
       white-space: nowrap;
     }
 
+    .email {
+      display: grid;
+      place-items: center;
+      inline-size: fit-content;
+      max-inline-size: 100%;
+      min-block-size: 2.75rem;
+      margin-inline: auto;
+      font-size: .875rem;
+      overflow-wrap: anywhere;
+    }
+
     .icon-link {
       display: grid;
       place-items: center;
@@ -213,7 +227,7 @@
 
     .location svg { flex: none; }
 
-    .location:hover, .phone:hover {
+    .location:hover, .phone:hover, .email:hover {
       text-decoration: underline;
       text-underline-offset: .21em;
     }
@@ -284,6 +298,8 @@
         </svg>
         +39 351 885 4534
       </a>
+
+      <a class="email" href="mailto:info@aryafitnessstudio.com">info@aryafitnessstudio.com</a>
 
       <ul class="social" role="list" aria-label="WhatsApp e social">
         <li>
