@@ -84,6 +84,14 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "DM Serif Display";
+      src: url("../assets/fonts/dm-serif-display-italic.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: dark;
       --ink: #fff4e5;
@@ -118,6 +126,7 @@
       min-block-size: 100vh;
       min-block-size: 100svh;
       padding-inline: clamp(.85rem, 3.5vw, 2rem);
+      overflow: clip;
       text-align: center;
     }
 
@@ -128,7 +137,7 @@
       block-size: 100%;
     }
 
-    .photo { z-index: -2; }
+    .photo { z-index: -3; }
 
     .photo img {
       object-fit: cover;
@@ -143,20 +152,49 @@
       content: "";
     }
 
+    .poster::after {
+      position: absolute;
+      inset: -14%;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 37% 46% at 78% 29%, #ffd2947a, #e0a36d24 58%, transparent 100%),
+        radial-gradient(ellipse 45% 45% at 18% 73%, #bc744e64, #a5613c1f 65%, transparent 100%);
+      opacity: .8;
+      pointer-events: none;
+      content: "";
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .poster::after { animation: studio-light 4.8s ease-in-out both; }
+    }
+
+    @keyframes studio-light {
+      from { transform: translate(-8%, 2%) rotate(-5deg); opacity: .36; }
+      58% { transform: translate(7%, -4%) rotate(5deg); opacity: 1; }
+      to { transform: none; opacity: .8; }
+    }
+
     .details {
       align-self: center;
-      inline-size: min(100%, 35rem);
+      inline-size: min(100%, 36rem);
       padding-block: clamp(1.5rem, 5svh, 3rem) 1rem;
     }
 
-    h1 { margin: 0 0 clamp(1.45rem, 5.5svh, 3rem); }
+    h1 { margin: 0 0 clamp(1rem, 3.5svh, 1.9rem); }
 
     h1 img {
       display: block;
-      inline-size: clamp(13rem, 74vw, 28.5rem);
+      inline-size: clamp(14rem, 84vw, 34.5rem);
       max-inline-size: 100%;
       block-size: auto;
       margin-inline: auto;
+    }
+
+    .tagline {
+      margin: 0 0 clamp(1.1rem, 4.2svh, 2.2rem);
+      color: #f7ddbc;
+      font: italic 400 clamp(1.2rem, 4.8vw, 1.65rem)/1.2 "DM Serif Display", Georgia, serif;
+      text-wrap: balance;
     }
 
     .phone {
@@ -187,20 +225,34 @@
       list-style: none;
     }
 
-    .location {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .45rem;
-      min-block-size: 2.75rem;
-      padding-block: .2rem;
-      color: var(--muted);
-      font-size: clamp(.875rem, 2.35vw, 1rem);
-      font-weight: 600;
+    .locations {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .location svg { flex: none; }
-    .city { white-space: nowrap; }
+    .locations li { display: grid; }
+
+    .locations li + li { border-inline-start: 1px solid var(--line); }
+
+    .location {
+      display: grid;
+      grid-template-rows: 1rem 1fr auto;
+      align-items: center;
+      justify-items: center;
+      gap: .23rem;
+      min-block-size: 2.75rem;
+      padding: .18rem clamp(.35rem, 2.4vw, 1rem);
+      color: var(--muted);
+      font-size: .8125rem;
+      line-height: 1.35;
+    }
+
+    .city {
+      color: var(--ink);
+      font-size: clamp(.84rem, 2.35vw, 1rem);
+      font-weight: 700;
+      text-wrap: balance;
+    }
 
     .location:hover, .phone:hover, .privacy:hover {
       text-decoration: underline;
@@ -240,7 +292,17 @@
     @media (orientation: landscape) and (max-height: 28rem) {
       .details { padding-block: .2rem 0; }
       h1 { margin-block-end: .55rem; }
-      h1 img { inline-size: min(100%, 18rem); }
+      h1 img { inline-size: min(100%, 20rem); }
+      .tagline { margin-block-end: .6rem; font-size: 1.18rem; }
+      .location {
+        grid-template-columns: 1rem minmax(0, max-content);
+        grid-template-rows: auto auto;
+        justify-content: center;
+        column-gap: .35rem;
+      }
+
+      .location svg { grid-row: span 2; }
+      .location span { grid-column: 2; }
       .social { margin-block-start: .3rem; }
     }
   </style>
@@ -254,6 +316,7 @@
 
     <div class="details">
       <h1><img src="../assets/img/logo-light.svg" alt="Arya Fitness Studio" width="512" height="137"></h1>
+      <p class="tagline">Flessibilità, forza e benessere.</p>
 
       <nav aria-label="Indicazioni per le sedi">
         <ul class="locations" role="list">
@@ -262,7 +325,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
               </svg>
-              <span>Via dell’Industria 9, <span class="city">San Michele al Tagliamento</span></span>
+              <span class="city">San Michele al Tagliamento</span>
+              <span>Via dell’Industria 9</span>
             </a>
           </li>
           <li id="portogruaro">
@@ -270,7 +334,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
               </svg>
-              <span>Via Canaletto 3A, <span class="city">Portogruaro</span></span>
+              <span class="city">Portogruaro</span>
+              <span>Via Canaletto 3A</span>
             </a>
           </li>
         </ul>
