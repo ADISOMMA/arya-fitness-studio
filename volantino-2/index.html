@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arya Fitness Studio | Pilates a San Michele al Tagliamento e Portogruaro</title>
+  <meta name="description" content="Arya Fitness Studio a San Michele al Tagliamento e Portogruaro. Indirizzi delle due sedi, telefono e WhatsApp.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f0e2ce">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Arya Fitness Studio | Sedi e contatti">
+  <meta property="og:description" content="Arya Fitness Studio a San Michele al Tagliamento e Portogruaro. Indirizzi delle due sedi, telefono e WhatsApp.">
+  <meta property="og:url" content="https://adisomma.github.io/arya-fitness-studio/volantino-2/">
+  <meta property="og:image" content="https://adisomma.github.io/arya-fitness-studio/assets/img/sala-volantino-orizzontale.webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1280">
+  <meta property="og:image:alt" content="La sala Pilates di Arya Fitness Studio con i Reformer e gli specchi ad arco">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://adisomma.github.io/arya-fitness-studio/volantino-2/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://aryafitnessstudio.com/#organization",
+        "name": "Arya Fitness Studio",
+        "url": "https://aryafitnessstudio.com/",
+        "telephone": "+393518854534",
+        "sameAs": [
+          "https://www.instagram.com/aryafitnessstudio/",
+          "https://www.facebook.com/aryafitnessstudio/"
+        ]
+      },
+      {
+        "@type": "ExerciseGym",
+        "@id": "https://adisomma.github.io/arya-fitness-studio/volantino-2/#san-michele",
+        "name": "Arya Fitness Studio San Michele al Tagliamento",
+        "parentOrganization": { "@id": "https://aryafitnessstudio.com/#organization" },
+        "telephone": "+393518854534",
+        "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via dell'Industria 9",
+          "addressLocality": "San Michele al Tagliamento",
+          "postalCode": "30028",
+          "addressRegion": "VE",
+          "addressCountry": "IT"
+        }
+      },
+      {
+        "@type": "ExerciseGym",
+        "@id": "https://adisomma.github.io/arya-fitness-studio/volantino-2/#portogruaro",
+        "name": "Arya Fitness Studio Portogruaro",
+        "parentOrganization": { "@id": "https://aryafitnessstudio.com/#organization" },
+        "telephone": "+393518854534",
+        "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Via+Canaletto+3A,+30026+Portogruaro+VE",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Canaletto 3A",
+          "addressLocality": "Portogruaro",
+          "postalCode": "30026",
+          "addressRegion": "VE",
+          "addressCountry": "IT"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: Manrope;
+      src: url("../assets/fonts/manrope.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #302119;
+      --paper: #f0e2ce;
+      --line: #44302469;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 1rem/1.35 Manrope, system-ui, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+      border-radius: .2rem;
+    }
+
+    .flyer {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-block-size: 100vh;
+      min-block-size: 100svh;
+      padding-inline: clamp(1rem, 3.75vw, 4.5rem);
+    }
+
+    .scene,
+    .scene img,
+    .scene::after {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    .scene { z-index: -1; }
+
+    .scene img {
+      object-fit: cover;
+      object-position: right top;
+    }
+
+    .scene::after {
+      background: linear-gradient(270deg, #fff4e2a8, #fff4e298 33%, #fff4e200 68%);
+      mask-image: linear-gradient(#000 35%, #0000 63%);
+      content: "";
+    }
+
+    .identity {
+      grid-row: 1;
+      justify-self: end;
+      inline-size: min(100%, clamp(19rem, 31vw, 25rem));
+      padding-block-start: clamp(1.875rem, 8vh, 5.25rem);
+      text-align: center;
+    }
+
+    h1 { margin: 0 0 clamp(.55rem, 2.2vh, 1.25rem); }
+
+    h1 img {
+      display: block;
+      inline-size: min(91%, 22rem);
+      block-size: auto;
+      margin-inline: auto;
+    }
+
+    .locations,
+    .social {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .locations {
+      display: flex;
+      justify-content: center;
+      gap: .35rem;
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      min-block-size: 2.75rem;
+      padding: .2rem .28rem;
+      font-size: .8125rem;
+    }
+
+    .location strong { display: block; font-size: .9rem; font-weight: 750; }
+    .location span { text-wrap: balance; }
+    .location svg, .phone svg { flex: none; }
+
+    .locations li { flex: 1 1 0; min-inline-size: 0; }
+
+    .actions,
+    .social {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0 .25rem;
+    }
+
+    .actions { margin-block-start: .45rem; column-gap: .7rem; }
+
+    .phone {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-block-size: 2.75rem;
+      padding-inline: .2rem;
+      font-size: .9375rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .location:hover,
+    .phone:hover,
+    .privacy:hover {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .icon-link {
+      display: grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .icon-link:hover { background: #fff5e979; }
+
+    .privacy {
+      grid-row: 3;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      min-block-size: 2.75rem;
+      padding-inline: .7rem;
+      margin-block: .6rem;
+      border-radius: 99rem;
+      background: var(--paper);
+      font-size: .6875rem;
+    }
+
+    @media (orientation: portrait) {
+      .scene img { object-position: center center; }
+      .scene::after { content: none; }
+
+      .identity {
+        inline-size: min(100%, 25rem);
+        justify-self: center;
+        padding-block-start: clamp(1.35rem, 5svh, 3rem);
+      }
+
+      h1 img { inline-size: min(86%, 21rem); }
+    }
+
+    @media (orientation: portrait) and (max-height: 37rem) {
+      .identity { padding-block-start: 1rem; }
+      h1 img { inline-size: min(79%, 21rem); }
+
+      .scene::after {
+        background: linear-gradient(#fff4e222, #fff4e29e 38%, #fff4e28c 51%, #fff4e200 68%);
+        mask-image: none;
+        content: "";
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 28rem) {
+      .scene::after { mask-image: linear-gradient(#000 51%, #0000 85%); }
+      .identity { padding-block-start: 1.05rem; }
+      h1 { margin-block-end: .32rem; }
+      h1 img { inline-size: min(75%, 17rem); }
+      .actions { margin-block-start: .12rem; }
+    }
+
+    @media (orientation: landscape) and (max-width: 43rem) {
+      .scene::after {
+        background: linear-gradient(#fff4e28a, #fff4e2a6 56%, #fff4e200 83%);
+        mask-image: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="flyer">
+    <picture class="scene">
+      <source media="(orientation: portrait)" srcset="../assets/img/sala-volantino-verticale.webp" width="1440" height="1920">
+      <img src="../assets/img/sala-volantino-orizzontale.webp" alt="" width="1920" height="1280" fetchpriority="high">
+    </picture>
+
+    <div class="identity">
+      <h1><img src="../assets/img/logo-ink.svg" alt="Arya Fitness Studio" width="512" height="137"></h1>
+
+      <nav aria-label="Indicazioni per le sedi">
+        <ul class="locations" role="list">
+          <li id="san-michele">
+            <a class="location" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
+              </svg>
+              <span><strong>San Michele al Tagliamento</strong>Via dell’Industria 9</span>
+            </a>
+          </li>
+          <li id="portogruaro">
+            <a class="location" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Canaletto+3A,+30026+Portogruaro+VE">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
+              </svg>
+              <span><strong>Portogruaro</strong>Via Canaletto 3A</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <a class="phone" href="tel:+393518854534" aria-label="Chiama il +39 351 885 4534">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6.5 3.5h2.3l1.5 4.7-2 2a14 14 0 0 0 5.5 5.5l2-2 4.7 1.5v2.3a3 3 0 0 1-3.3 3A16 16 0 0 1 3.5 6.8a3 3 0 0 1 3-3.3Z"/>
+          </svg>
+          +39 351 885 4534
+        </a>
+        <ul class="social" role="list" aria-label="WhatsApp e social">
+          <li>
+            <a class="icon-link" href="https://wa.me/393518854534" aria-label="Scrivi ad Arya Fitness Studio su WhatsApp" title="Scrivi su WhatsApp">
+              <svg width="23" height="23" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg?v=whatsapp#whatsapp"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-link" href="https://www.instagram.com/aryafitnessstudio/" aria-label="Arya Fitness Studio su Instagram">
+              <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg?v=whatsapp#instagram"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-link" href="https://www.facebook.com/aryafitnessstudio/" aria-label="Arya Fitness Studio su Facebook">
+              <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg?v=whatsapp#facebook"></use></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="privacy" href="../privacy/">Privacy e cookie</a>
+  </main>
+</body>
+</html>
