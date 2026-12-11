@@ -104,7 +104,6 @@
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-rows: auto 1fr auto;
       min-block-size: 100vh;
       min-block-size: 100svh;
       padding-inline: clamp(1rem, 3.75vw, 4.5rem);
@@ -133,10 +132,10 @@
     }
 
     .identity {
-      grid-row: 1;
+      align-self: start;
       justify-self: end;
-      inline-size: min(100%, clamp(19rem, 31vw, 25rem));
-      padding-block-start: clamp(1.875rem, 8vh, 5.25rem);
+      inline-size: min(100%, clamp(19rem, 30vw, 30rem));
+      padding-block-start: clamp(1.875rem, 7vh, 4.75rem);
       text-align: center;
     }
 
@@ -144,7 +143,7 @@
 
     h1 img {
       display: block;
-      inline-size: min(91%, 22rem);
+      inline-size: min(97%, 29.5rem);
       block-size: auto;
       margin-inline: auto;
     }
@@ -169,10 +168,10 @@
       gap: .35rem;
       min-block-size: 2.75rem;
       padding: .2rem .28rem;
-      font-size: .8125rem;
+      font-size: clamp(.85rem, 1.2vw, .98rem);
     }
 
-    .location strong { display: block; font-size: .9rem; font-weight: 750; }
+    .location strong { display: block; font-size: clamp(.945rem, 1.28vw, 1.075rem); font-weight: 750; }
     .location span { text-wrap: balance; }
     .location svg, .phone svg { flex: none; }
 
@@ -195,14 +194,13 @@
       gap: .4rem;
       min-block-size: 2.75rem;
       padding-inline: .2rem;
-      font-size: .9375rem;
+      font-size: clamp(1rem, 1.36vw, 1.16rem);
       font-weight: 800;
       white-space: nowrap;
     }
 
     .location:hover,
-    .phone:hover,
-    .privacy:hover {
+    .phone:hover {
       text-decoration: underline;
       text-underline-offset: .2em;
     }
@@ -210,25 +208,16 @@
     .icon-link {
       display: grid;
       place-items: center;
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
+      inline-size: clamp(2.75rem, 3.45vw, 3.15rem);
+      block-size: clamp(2.75rem, 3.45vw, 3.15rem);
       border: 1px solid var(--line);
       border-radius: 50%;
     }
 
     .icon-link:hover { background: #fff5e979; }
 
-    .privacy {
-      grid-row: 3;
-      justify-self: center;
-      display: grid;
-      place-items: center;
-      min-block-size: 2.75rem;
-      padding-inline: .7rem;
-      margin-block: .6rem;
-      border-radius: 99rem;
-      background: var(--paper);
-      font-size: .6875rem;
+    @media (orientation: landscape) and (min-width: 61rem) {
+      .flyer { padding-inline-end: clamp(.8rem, 1.2vw, 1.55rem); }
     }
 
     @media (orientation: portrait) {
@@ -241,7 +230,7 @@
         padding-block-start: clamp(1.35rem, 5svh, 3rem);
       }
 
-      h1 img { inline-size: min(86%, 21rem); }
+      h1 img { inline-size: min(95%, 22.75rem); }
     }
 
     @media (orientation: portrait) and (max-height: 37rem) {
@@ -329,7 +318,6 @@
       </div>
     </div>
 
-    <a class="privacy" href="../privacy/">Privacy e cookie</a>
   </main>
 </body>
 </html>
