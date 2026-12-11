@@ -283,6 +283,10 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
 .callback-privacy { margin-block: 1rem; font-size: .84rem; }
 .callback-card button { cursor: pointer; font-family: inherit; }
 .callback-feedback:not(:empty) { margin-top: .8rem; color: var(--muted); }
+.callback-note { margin-top: .8rem; color: var(--muted); font-size: .88rem; }
+.callback-card { color: var(--ink); }
+.callback-card h3 { margin-bottom: 1.15rem; }
+.callback-card button:disabled { cursor: default; background: #e7e8dd; color: #333a2e; border-color: #b6b9aa; }
 
 .booking { --accent: #ead9b9; --focus: #fff8ed; background: var(--deep); color: #fff8ed; padding-block: clamp(2.8rem, 5.45vw, 5.6rem); }
 .booking-layout { display: grid; grid-template-columns: 1.28fr .72fr; align-items: center; gap: 1.4rem 2rem; }
@@ -290,6 +294,18 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
 .booking p { max-width: 31rem; margin-top: .77rem; }
 .booking-actions { display: flex; flex-direction: column; align-items: flex-start; justify-self: end; max-width: 100%; }
 .booking-actions .plain-link { margin-top: .12rem; }
+.contact-bottom { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 1.7rem clamp(2rem, 6vw, 6rem); }
+.contact-bottom .callback-card { --focus: var(--ink); }
+.contact-bottom .callback-card p { color: var(--muted); }
+.booking-details { margin-block: 1.5rem .65rem; border-top: 1px solid #939886; }
+.booking-details > div { padding-block: .85rem; border-bottom: 1px solid #939886; }
+.booking-details dt { font-weight: 800; }
+.booking-details dd { margin-top: .3rem; overflow-wrap: anywhere; }
+.booking-details a { text-underline-offset: .25em; }
+.privacy-copy { max-width: 66ch; }
+.privacy-copy h1 { font-size: clamp(2.6rem, 5.65vw, 4.5rem); }
+.privacy-copy h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 1.7rem; }
+.privacy-copy p { margin-top: .8rem; }
 
 .footer { padding-block: 1.3rem; }
 .footer-top, .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.25rem; }
@@ -330,7 +346,7 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
   .opening h1 { font-size: clamp(4.35rem, 13vw, 6.25rem); }
   .course-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .course-tile-feature { grid-column: 1 / -1; grid-row: auto; min-height: 15rem; }
-  .studio-layout, .locations, .catalogue-layout, .contact-layout, .callback-layout, .timetable-layout, .booking-layout { grid-template-columns: 1fr; }
+  .studio-layout, .locations, .catalogue-layout, .contact-layout, .callback-layout, .timetable-layout, .booking-layout, .contact-bottom { grid-template-columns: 1fr; }
   .studio-photo, .contact-photo { aspect-ratio: 1.45; }
   .studio-photo { order: 1; border-top-right-radius: 4rem; }
   .catalogue-photo, .contact-photo { border-top-left-radius: 4rem; }

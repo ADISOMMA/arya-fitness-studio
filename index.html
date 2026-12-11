@@ -6,6 +6,9 @@
   <title>Arya Fitness Studio | Pilates e fitness a San Michele e Portogruaro</title>
   <meta name="description" content="Studio di Pilates e fitness con cinque corsi. Scopri Pilates Reformer, Matwork, Flexibility, Total Body e Ginnastica Posturale a San Michele al Tagliamento e Portogruaro.">
   <meta name="theme-color" content="#f7f4ec">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://adisomma.github.io/arya-fitness-studio/">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Arya Fitness Studio | Pilates e fitness a San Michele e Portogruaro">
@@ -14,8 +17,8 @@
   <meta property="og:image" content="https://adisomma.github.io/arya-fitness-studio/assets/img/sala-ampia.webp">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=recapiti">
+  <script src="assets/js/main.js?v=recapiti" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -176,15 +179,59 @@
     </aside>
 
     <div class="flow flow-dark" data-flow aria-hidden="true"><canvas></canvas></div>
-    <section class="booking" id="contatti">
-      <div class="wrapper booking-layout" data-reveal>
+    <section class="booking" id="contatti" aria-labelledby="booking-title">
+      <div class="wrapper contact-bottom">
         <div>
-          <h2>Informazioni e <em>prenotazioni</em></h2>
-          <p>Per scegliere una lezione o confermare sede e disponibilità, contatta lo studio.</p>
+          <h2 id="booking-title">Contatti e <em>prenotazioni</em></h2>
+          <p>Chiedi disponibilità, informazioni sui corsi o un appuntamento per il Reformer.</p>
+          <dl class="booking-details">
+            <div>
+              <dt>Telefono e orari di contatto</dt>
+              <dd><a href="tel:+393518854534">+39 351 885 4534</a><br>Lunedì–venerdì, 16:00–20:00</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:info@aryafitnessstudio.com">info@aryafitnessstudio.com</a></dd>
+            </div>
+          </dl>
+          <a class="plain-link" href="#sedi">Indirizzi e indicazioni per le due sedi <span aria-hidden="true">↑</span></a>
         </div>
-        <div class="booking-actions">
-          <a class="pill pill-light" href="contatti/#scrivici">Lascia i tuoi recapiti <span aria-hidden="true">↗</span></a>
-          <a class="plain-link" href="tel:+393518854534">Chiama +39 351 885 4534</a>
+        <div class="callback-card">
+          <h3>Fatti ricontattare</h3>
+        <form method="post" data-callback-form hidden>
+          <input type="hidden" name="_lang" value="it">
+          <input type="hidden" name="_subject" value="Richiesta di ricontatto · Arya Fitness Studio">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+          <div class="callback-fields">
+            <label>Nome e cognome
+              <input name="name" autocomplete="name" required maxlength="100">
+            </label>
+            <label>Email
+              <input name="email" type="email" autocomplete="email" required maxlength="120">
+            </label>
+            <label>Telefono <span>(facoltativo)</span>
+              <input name="phone" type="tel" autocomplete="tel" maxlength="35">
+            </label>
+            <label>Corso <span>(facoltativo)</span>
+              <select name="course">
+                <option value="">Scegli un corso</option>
+                <option value="reformer">Pilates Reformer</option>
+                <option value="matwork">Pilates Matwork</option>
+                <option value="flexibility">Flexibility</option>
+                <option value="total-body">Total Body</option>
+                <option value="posturale">Ginnastica Posturale</option>
+              </select>
+            </label>
+            <label class="callback-message">Messaggio <span>(facoltativo)</span>
+              <textarea name="message" rows="3" maxlength="700"></textarea>
+            </label>
+          </div>
+          <p class="callback-privacy"><a href="privacy/#richieste">Informativa privacy di Arya <span aria-hidden="true">↗</span></a></p>
+          <button type="submit" class="pill" disabled>Invia la richiesta <span aria-hidden="true">↗</span></button>
+          <p class="callback-note" data-callback-note>Il modulo è in anteprima. Per contattare Arya puoi chiamare o scrivere via email.</p>
+          <p class="callback-feedback" role="status" data-callback-feedback></p>
+        </form>
+        <noscript><p>Per lasciare i tuoi recapiti, <a href="mailto:info@aryafitnessstudio.com">scrivi ad Arya</a> o <a href="tel:+393518854534">chiama la segreteria</a>.</p></noscript>
         </div>
       </div>
     </section>
@@ -207,8 +254,7 @@
           <a href="https://www.facebook.com/aryafitnessstudio/">Facebook</a>
         </nav>
         <nav aria-label="Informative dello studio">
-          <a href="https://www.iubenda.com/privacy-policy/83702809">Privacy</a>
-          <a href="https://www.iubenda.com/privacy-policy/83702809/cookie-policy">Cookie</a>
+          <a href="privacy/">Privacy e cookie</a>
         </nav>
       </div>
     </div>

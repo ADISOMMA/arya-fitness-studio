@@ -6,6 +6,9 @@
   <title>Contatti e prenotazioni | Arya Fitness Studio</title>
   <meta name="description" content="Come contattare Arya Fitness Studio e raggiungere le sedi di San Michele al Tagliamento e Portogruaro.">
   <meta name="theme-color" content="#f7f4ec">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://adisomma.github.io/arya-fitness-studio/contatti/">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Contatti e prenotazioni | Arya Fitness Studio">
@@ -14,8 +17,11 @@
   <meta property="og:image" content="https://adisomma.github.io/arya-fitness-studio/assets/img/reception.jpg">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <script src="../assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recapiti">
+  <script src="../assets/js/main.js?v=recapiti" defer></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Arya Fitness Studio", "item": "https://adisomma.github.io/arya-fitness-studio/"}, {"@type": "ListItem", "position": 2, "name": "Contatti", "item": "https://adisomma.github.io/arya-fitness-studio/contatti/"}]}
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -77,12 +83,14 @@
       <div class="callback-copy">
         <p class="eyebrow" data-request hidden></p>
         <h2 id="callback-title">Fatti <em>ricontattare</em></h2>
-        <p>Inserisci i tuoi recapiti. Il modulo prepara un’email per Arya Fitness Studio, da inviare dalla tua app di posta.</p>
-        <p>Per inviare la richiesta direttamente dal browser, usa il modulo ufficiale.</p>
-        <a class="plain-link" href="https://aryafitnessstudio.com/#gdlr-core-shape-divider-1">Apri il modulo ufficiale <span aria-hidden="true">↗</span></a>
+        <p>Indica come raggiungerti e, se vuoi, il corso che ti interessa. Arya usa i recapiti per rispondere alla tua richiesta.</p>
+        <a class="plain-link" href="mailto:info@aryafitnessstudio.com">Scrivi direttamente ad Arya <span aria-hidden="true">↗</span></a>
       </div>
       <div class="callback-card">
-        <form data-callback-form hidden>
+        <form method="post" data-callback-form hidden>
+          <input type="hidden" name="_lang" value="it">
+          <input type="hidden" name="_subject" value="Richiesta di ricontatto · Arya Fitness Studio">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
           <div class="callback-fields">
             <label>Nome e cognome
               <input name="name" autocomplete="name" required maxlength="100">
@@ -107,12 +115,12 @@
               <textarea name="message" rows="3" maxlength="700"></textarea>
             </label>
           </div>
-          <p class="callback-privacy"><a href="https://www.iubenda.com/privacy-policy/83702809" target="_blank" rel="noopener">Informativa privacy di Arya <span aria-hidden="true">↗</span></a></p>
-          <button type="submit" class="pill">Prepara l’email <span aria-hidden="true">↗</span></button>
+          <p class="callback-privacy"><a href="../privacy/#richieste">Informativa privacy di Arya <span aria-hidden="true">↗</span></a></p>
+          <button type="submit" class="pill" disabled>Invia la richiesta <span aria-hidden="true">↗</span></button>
+          <p class="callback-note" data-callback-note>Il modulo è in anteprima. Per contattare Arya puoi chiamare o scrivere via email.</p>
           <p class="callback-feedback" role="status" data-callback-feedback></p>
-          <a class="plain-link" data-callback-draft hidden>Riapri l’email <span aria-hidden="true">↗</span></a>
         </form>
-        <noscript><p>Per lasciare i tuoi recapiti, <a href="https://aryafitnessstudio.com/#gdlr-core-shape-divider-1">apri il modulo ufficiale di Arya</a>.</p></noscript>
+        <noscript><p>Per lasciare i tuoi recapiti, <a href="mailto:info@aryafitnessstudio.com">scrivi ad Arya</a> o <a href="tel:+393518854534">chiama la segreteria</a>.</p></noscript>
       </div>
     </section>
 
@@ -153,8 +161,7 @@
           <a href="https://www.facebook.com/aryafitnessstudio/">Facebook</a>
         </nav>
         <nav aria-label="Informative dello studio">
-          <a href="https://www.iubenda.com/privacy-policy/83702809">Privacy</a>
-          <a href="https://www.iubenda.com/privacy-policy/83702809/cookie-policy">Cookie</a>
+          <a href="../privacy/">Privacy e cookie</a>
         </nav>
       </div>
     </div>

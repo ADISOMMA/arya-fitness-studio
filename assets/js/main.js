@@ -147,6 +147,7 @@ if (courseIndex) {
 
 const request = document.querySelector("[data-request]");
 const callbackForm = document.querySelector("[data-callback-form]");
+const callbackEndpoint = "";
 
 if (callbackForm) {
   const courseNames = new Map([
@@ -161,21 +162,25 @@ if (callbackForm) {
 
   if (course) {
     callbackForm.elements.namedItem("course").value = courseId;
-    request.textContent = `Richiesta per ${course}`;
-    request.hidden = false;
+    if (request) {
+      request.textContent = `Richiesta per ${course}`;
+      request.hidden = false;
+    }
     const subject = encodeURIComponent(`Disponibilità per ${course}`);
     const email = document.querySelector("[data-request-email]");
-    email.href = `mailto:info@aryafitnessstudio.com?subject=${subject}`;
+    if (email) email.href = `mailto:info@aryafitnessstudio.com?subject=${subject}`;
   }
 
   const feedback = callbackForm.querySelector("[data-callback-feedback]");
-  const draft = callbackForm.querySelector("[data-callback-draft]");
+  const notice = callbackForm.querySelector("[data-callback-note]");
   const nameInput = callbackForm.elements.namedItem("name");
+  const submit = callbackForm.querySelector("button[type='submit']");
 
   nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
 
-  callbackForm.addEventListener("submit", (event) => {
+  callbackForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!callbackEndpoint || submit.disabled) return;
     const data = new FormData(callbackForm);
     const name = data.get("name").trim();
 
@@ -185,26 +190,43 @@ if (callbackForm) {
       return;
     }
 
-    const email = data.get("email").trim();
-    const phone = data.get("phone").trim();
+    data.set("name", name);
     const selectedCourse = courseNames.get(data.get("course"));
-    const message = data.get("message").trim();
-    const subject = selectedCourse ? `Richiesta di ricontatto · ${selectedCourse}` : "Richiesta di ricontatto";
-    const body = [
-      "Buongiorno, vorrei essere ricontattata/o da Arya Fitness Studio.",
-      "",
-      `Nome e cognome: ${name}`,
-      `Email: ${email}`,
-      ...(phone ? [`Telefono: ${phone}`] : []),
-      ...(selectedCourse ? [`Corso: ${selectedCourse}`] : []),
-      ...(message ? ["", message] : [])
-    ].join("\r\n");
+    if (selectedCourse) data.set("course", selectedCourse);
+    for (const field of ["phone", "course", "message"]) {
+      const value = data.get(field).trim();
+      if (value) data.set(field, value);
+      else data.delete(field);
+    }
 
-    draft.href = `mailto:info@aryafitnessstudio.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    draft.hidden = false;
-    feedback.textContent = "Email preparata. Controlla il messaggio e invialo dalla tua app di posta.";
-    draft.click();
+    submit.disabled = true;
+    callbackForm.setAttribute("aria-busy", "true");
+    feedback.textContent = "Invio in corso…";
+
+    try {
+      const response = await fetch(callbackEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+        credentials: "omit"
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error("Unconfirmed submission");
+
+      callbackForm.reset();
+      if (course) callbackForm.elements.namedItem("course").value = courseId;
+      feedback.textContent = "Richiesta ricevuta. Arya ti ricontatterà ai recapiti indicati.";
+    } catch {
+      feedback.textContent = "L’invio non è stato confermato. Puoi riprovare o contattare Arya via email o telefono.";
+    } finally {
+      submit.disabled = false;
+      callbackForm.removeAttribute("aria-busy");
+    }
   });
 
+  if (callbackEndpoint) {
+    notice.hidden = true;
+    submit.disabled = false;
+  }
   callbackForm.hidden = false;
 }
