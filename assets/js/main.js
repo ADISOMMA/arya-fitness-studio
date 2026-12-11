@@ -39,3 +39,90 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 
   document.querySelectorAll("[data-reveal]").forEach((item) => reveal.observe(item));
 }
+
+function drawTransition(context, width, height, phase, colors) {
+  function drawCurve(offset, fill) {
+    context.beginPath();
+    for (let point = 0; point <= 72; point++) {
+      const t = point / 72;
+      const x = t * width;
+      const y = height * (offset + .19 * Math.sin(t * 5.2 + phase) + .09 * Math.sin(t * 9.3 - phase * .55));
+      if (point === 0) context.moveTo(x, y);
+      else context.lineTo(x, y);
+    }
+
+    if (fill) {
+      context.lineTo(width, height + 1);
+      context.lineTo(0, height + 1);
+      context.closePath();
+      context.fillStyle = fill;
+      context.fill();
+    } else {
+      context.strokeStyle = colors.ink;
+      context.lineWidth = Math.max(1, height * .013);
+      context.stroke();
+    }
+  }
+
+  drawCurve(.37, colors.wash);
+  drawCurve(.55, colors.fill);
+  drawCurve(.26);
+}
+
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const transitions = [...document.querySelectorAll("[data-flow]")].flatMap((element, index) => {
+  const canvas = element.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) return [];
+
+  const style = getComputedStyle(element);
+  return [{
+    element, canvas, context, index,
+    colors: {
+      fill: style.getPropertyValue("--flow-to").trim(),
+      wash: style.getPropertyValue("--flow-wash").trim(),
+      ink: style.getPropertyValue("--flow-ink").trim()
+    }
+  }];
+});
+
+let transitionFrame = 0;
+
+function updateTransitions() {
+  transitionFrame = 0;
+  const scale = Math.min(devicePixelRatio || 1, 2);
+
+  for (const transition of transitions) {
+    const { element, canvas, context, colors, index } = transition;
+    const { width, height, top } = element.getBoundingClientRect();
+    const progress = motionPreference.matches
+      ? .5
+      : Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight + height)));
+    const phase = progress * 3.2 + index * 1.05;
+    const pixelWidth = Math.round(width * scale);
+    const pixelHeight = Math.round(height * scale);
+
+    if (!pixelWidth || !pixelHeight) continue;
+    if (transition.phase === phase && canvas.width === pixelWidth && canvas.height === pixelHeight) continue;
+
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    context.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+    context.clearRect(0, 0, width, height);
+    drawTransition(context, width, height, phase, colors);
+    transition.phase = phase;
+    element.dataset.ready = "";
+  }
+}
+
+function scheduleTransitions() {
+  if (!transitionFrame) transitionFrame = requestAnimationFrame(updateTransitions);
+}
+
+if (transitions.length) {
+  addEventListener("scroll", scheduleTransitions, { passive: true });
+  addEventListener("resize", scheduleTransitions);
+  motionPreference.addEventListener("change", scheduleTransitions);
+  document.fonts?.ready.then(scheduleTransitions);
+  scheduleTransitions();
+}
