@@ -4,10 +4,12 @@ if (menu) {
   const toggle = menu.querySelector("summary");
 
   menu.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href^='#']");
+    const link = event.target.closest("a[href]");
     if (!link) return;
 
     menu.open = false;
+    if (link.pathname !== location.pathname || link.search !== location.search) return;
+
     const target = document.getElementById(link.hash.slice(1));
     if (target) {
       target.setAttribute("tabindex", "-1");
@@ -66,7 +68,7 @@ function drawTransition(context, width, height, phase, colors) {
 
   drawCurve(.37, colors.wash);
   drawCurve(.55, colors.fill);
-  drawCurve(.26);
+  drawCurve(.30);
 }
 
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -125,4 +127,41 @@ if (transitions.length) {
   motionPreference.addEventListener("change", scheduleTransitions);
   document.fonts?.ready.then(scheduleTransitions);
   scheduleTransitions();
+}
+
+const courseIndex = document.querySelector(".course-index");
+
+if (courseIndex) {
+  const links = courseIndex.querySelectorAll("a");
+
+  function indicateCourse() {
+    for (const link of links) {
+      if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  addEventListener("hashchange", indicateCourse);
+  indicateCourse();
+}
+
+const request = document.querySelector("[data-request]");
+
+if (request) {
+  const courseNames = new Map([
+    ["reformer", "Pilates Reformer"],
+    ["matwork", "Pilates Matwork"],
+    ["flexibility", "Flexibility"],
+    ["total-body", "Total Body"],
+    ["posturale", "Ginnastica Posturale"]
+  ]);
+  const course = courseNames.get(new URLSearchParams(location.search).get("corso"));
+
+  if (course) {
+    request.textContent = `Richiesta per ${course}`;
+    request.hidden = false;
+    const subject = encodeURIComponent(`Disponibilità per ${course}`);
+    const email = document.querySelector("[data-request-email]");
+    email.href = `mailto:info@aryafitnessstudio.com?subject=${subject}`;
+  }
 }

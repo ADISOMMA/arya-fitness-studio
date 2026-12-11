@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arya Fitness Studio | Pilates Reformer · San Michele e Portogruaro</title>
-  <meta name="description" content="Pilates Reformer, Matwork, Flexibility, Total Body e Ginnastica Posturale a San Michele al Tagliamento e Portogruaro. Scopri i corsi di Arya Fitness Studio.">
+  <title>Arya Fitness Studio | Pilates e fitness a San Michele e Portogruaro</title>
+  <meta name="description" content="Studio di Pilates e fitness con cinque corsi. Scopri Pilates Reformer, Matwork, Flexibility, Total Body e Ginnastica Posturale a San Michele al Tagliamento e Portogruaro.">
   <meta name="theme-color" content="#f7f4ec">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Arya Fitness Studio">
-  <meta property="og:description" content="Studio di Pilates a San Michele al Tagliamento e Portogruaro.">
+  <meta property="og:title" content="Arya Fitness Studio | Pilates e fitness a San Michele e Portogruaro">
+  <meta property="og:description" content="Studio di Pilates e fitness con cinque corsi. Scopri Pilates Reformer, Matwork, Flexibility, Total Body e Ginnastica Posturale a San Michele al Tagliamento e Portogruaro.">
   <meta property="og:url" content="https://adisomma.github.io/arya-fitness-studio/">
   <meta property="og:image" content="https://adisomma.github.io/arya-fitness-studio/assets/img/sala-ampia.webp">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -24,6 +24,7 @@
     "url": "https://adisomma.github.io/arya-fitness-studio/",
     "telephone": "+393518854534",
     "email": "info@aryafitnessstudio.com",
+    "sameAs": ["https://www.instagram.com/aryafitnessstudio/", "https://www.facebook.com/aryafitnessstudio/"],
     "location": [
       {"@type": "ExerciseGym", "name": "Arya Fitness Studio San Michele al Tagliamento", "address": {"@type": "PostalAddress", "streetAddress": "Via dell'Industria 9", "postalCode": "30028", "addressLocality": "San Michele al Tagliamento", "addressRegion": "VE", "addressCountry": "IT"}},
       {"@type": "ExerciseGym", "name": "Arya Fitness Studio Portogruaro", "address": {"@type": "PostalAddress", "streetAddress": "Via Canaletto 3A", "postalCode": "30026", "addressLocality": "Portogruaro", "addressRegion": "VE", "addressCountry": "IT"}}
@@ -34,21 +35,24 @@
 <body id="top">
   <a class="skip-link" href="#main">Vai al contenuto</a>
   <header class="masthead">
-    <div class="masthead-inner">
-      <a class="brand" href="#top"><img src="assets/img/logo-ink.svg" alt="Arya Fitness Studio, inizio pagina" width="160" height="43"></a>
+    <div class="wrapper masthead-inner">
+      <a class="brand" href="./"><img src="assets/img/logo-ink.svg" alt="Arya Fitness Studio, home" width="172" height="46"></a>
       <nav class="navigation" aria-label="Navigazione principale">
-        <a href="#corsi">Corsi</a>
-        <a href="#orari">Orari</a>
-        <a href="#sedi">Dove siamo</a>
+        <a href="./" aria-current="page">Home</a>
+        <a href="corsi/">Corsi</a>
+        <a href="corsi/#orari">Orari</a>
+        <a href="#sedi">Sedi</a>
+        <a href="contatti/">Contatti</a>
       </nav>
-      <a class="pill nav-cta" href="#contatti">Prenota <span aria-hidden="true">↗</span></a>
+      <a class="pill nav-cta" href="contatti/#scrivici">Prenota <span aria-hidden="true">↗</span></a>
       <details class="mobile-navigation" data-menu>
         <summary>Menu <span aria-hidden="true"></span></summary>
         <nav aria-label="Navigazione mobile">
-          <a href="#corsi">Corsi</a>
-          <a href="#orari">Orari</a>
-          <a href="#sedi">Dove siamo</a>
-          <a href="#contatti">Prenota</a>
+        <a href="./" aria-current="page">Home</a>
+        <a href="corsi/">Corsi</a>
+        <a href="corsi/#orari">Orari</a>
+        <a href="#sedi">Sedi</a>
+        <a href="contatti/">Contatti</a>
         </nav>
       </details>
     </div>
@@ -60,102 +64,149 @@
         <source media="(max-width: 42rem)" srcset="assets/img/hero.webp">
         <img src="assets/img/sala-ampia.webp" width="1200" height="800" alt="" fetchpriority="high">
       </picture>
-      <div class="opening-inner wrapper">
+      <div class="wrapper opening-inner">
         <div class="opening-copy">
-          <h1 id="titolo">Pilates Reformer <em>e Matwork</em></h1>
+          <p class="eyebrow">Arya Fitness Studio</p>
+          <h1 id="titolo">Pilates <em>e fitness</em></h1>
+          <p>Reformer, Matwork e lezioni di gruppo a San Michele al Tagliamento e Portogruaro.</p>
           <div class="actions">
-            <a class="pill pill-light" href="#corsi">Esplora i corsi <span aria-hidden="true">↓</span></a>
-            <a class="plain-link" href="#contatti">Prenota una lezione <span aria-hidden="true">↗</span></a>
+            <a class="pill pill-light" href="corsi/">Esplora i corsi <span aria-hidden="true">↗</span></a>
+            <a class="plain-link" id="orari" href="corsi/#orari">Vedi gli orari <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <nav class="opening-locations" aria-label="Sedi dello studio">
-          <a href="#san-michele">San Michele al Tagliamento <span aria-hidden="true">↗</span></a>
-          <a href="#portogruaro">Portogruaro <span aria-hidden="true">↗</span></a>
-        </nav>
       </div>
       <div class="flow flow-opening" data-flow aria-hidden="true"><canvas></canvas></div>
     </section>
 
-    <section class="section wrapper reformer" id="corsi">
-      <div class="reformer-copy" data-reveal>
-        <h2>Pilates <em>Reformer</em></h2>
-        <p>Allenamento con il Reformer per lavorare su forza, mobilità articolare e flessibilità. Lezioni su appuntamento.</p>
-        <a class="pill" href="#contatti">Prenota il Reformer <span aria-hidden="true">↗</span></a>
+    <section class="section wrapper home-courses" id="corsi">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2>I <em>corsi</em></h2>
+          <p>Dal Pilates al lavoro su forza, mobilità e postura. Apri una scheda per vedere come si svolge la lezione e quando puoi seguirla.</p>
+        </div>
+        <a class="plain-link" href="corsi/">Tutti i corsi e gli orari <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="reformer-image" data-reveal>
-        <img src="assets/img/corso-reformer.webp" width="710" height="752" alt="Una lezione di Pilates Reformer in gruppo" loading="lazy" decoding="async">
+      <div class="course-tiles" data-reveal>
+          <a class="course-tile course-tile-feature" href="corsi/#reformer">
+            <img src="assets/img/corso-reformer.webp" width="710" height="752" alt="" loading="lazy" decoding="async">
+            <div class="tile-content">
+              <div><h3>Pilates Reformer</h3><p>Pilates con carrello e molle regolabili.</p></div>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="course-tile" href="corsi/#matwork">
+            <img src="assets/img/corso-pilates.webp" width="710" height="752" alt="" loading="lazy" decoding="async">
+            <div class="tile-content">
+              <div><h3>Pilates Matwork</h3><p>Respirazione e controllo sul tappetino.</p></div>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="course-tile" href="corsi/#flexibility">
+            <img src="assets/img/corso-flexibility.webp" width="710" height="752" alt="" loading="lazy" decoding="async">
+            <div class="tile-content">
+              <div><h3>Flexibility</h3><p>Allungamento e mobilità articolare.</p></div>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="course-tile" href="corsi/#total-body">
+            <img src="assets/img/corso-total-body.webp" width="710" height="752" alt="" loading="lazy" decoding="async">
+            <div class="tile-content">
+              <div><h3>Total Body</h3><p>Allenamento funzionale a ritmo di musica.</p></div>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="course-tile" href="corsi/#posturale">
+            <img src="assets/img/corso-posturale.webp" width="710" height="752" alt="" loading="lazy" decoding="async">
+            <div class="tile-content">
+              <div><h3>Ginnastica Posturale</h3><p>Equilibrio, postura e gesti quotidiani.</p></div>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
       </div>
     </section>
 
-    <div class="flow flow-classes" data-flow aria-hidden="true"><canvas></canvas></div>
-    <section class="classes" id="orari">
-      <div class="section wrapper">
-        <div class="classes-heading" data-reveal>
-          <h2>Corsi e <em>orari</em></h2>
+    <div class="flow flow-sage" data-flow aria-hidden="true"><canvas></canvas></div>
+    <section class="studio section-tinted" id="studio">
+      <div class="wrapper studio-layout" data-reveal>
+        <figure class="studio-photo">
+          <img src="assets/img/reception.jpg" width="768" height="1024" alt="La reception di Arya Fitness Studio con il logo sulla parete" loading="lazy" decoding="async">
+        </figure>
+        <div class="studio-copy">
+          <h2>Lo <em>studio</em></h2>
+          <p>Arya Fitness Studio è dedicato al benessere attraverso l’allenamento. Le istruttrici guidano il lavoro su forza, flessibilità e postura in due sale attrezzate per il Pilates e il movimento.</p>
+          <p>Se stai scegliendo da dove partire, puoi confrontare le lezioni oppure parlare con lo studio per capire quale percorso si adatta meglio alle tue esigenze.</p>
+          <a class="plain-link" href="contatti/">Parla con lo studio <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="classes-list" data-reveal>
-          <article>
-            <h3>Pilates Matwork</h3>
-            <p>Pilates sul tappetino, con attenzione alla respirazione.</p>
-            <p class="lesson-time">Mar e gio · 08:30 e 19:30</p>
-          </article>
-          <article>
-            <h3>Flexibility</h3>
-            <p>Allungamento e mobilità articolare.</p>
-            <p class="lesson-time">Mar e gio · 18:30</p>
-          </article>
-          <article>
-            <h3>Total Body</h3>
-            <p>Allenamento funzionale a ritmo di musica.</p>
-            <p class="lesson-time">Lun e mer · 20:00</p>
-          </article>
-          <article>
-            <h3>Ginnastica Posturale</h3>
-            <p>Esercizi per la postura e i movimenti quotidiani.</p>
-            <p class="lesson-time">Ven · 19:30</p>
-          </article>
-        </div>
-        <a class="plain-link classes-link" href="#contatti">Chiedi sede e disponibilità <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <div class="flow flow-studio" data-flow aria-hidden="true"><canvas></canvas></div>
-    <section class="section wrapper studio" id="studio">
-      <h2 id="sedi" data-reveal>Le <em>sedi</em></h2>
+    <div class="flow flow-paper" data-flow aria-hidden="true"><canvas></canvas></div>
+    <section class="section wrapper" id="sedi">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2>Le <em>sedi</em></h2>
+          <p>Per sapere in quale sede si svolge la lezione che ti interessa, chiedi allo studio.</p>
+        </div>
+      </div>
       <div class="locations" data-reveal>
-        <article class="location" id="san-michele">
-          <h3>San Michele al Tagliamento</h3>
-          <address>Via dell’Industria 9<br>30028 San Michele al Tagliamento (VE)</address>
-          <a class="plain-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE">Indicazioni per San Michele <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="location" id="portogruaro">
-          <h3>Portogruaro</h3>
-          <address>Via Canaletto 3A<br>30026 Portogruaro (VE)</address>
-          <a class="plain-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Canaletto+3A,+30026+Portogruaro+VE">Indicazioni per Portogruaro <span aria-hidden="true">↗</span></a>
-        </article>
+          <article class="location" id="san-michele">
+            <h3>San Michele al Tagliamento</h3>
+            <address>Via dell’Industria 9<br>30028 San Michele al Tagliamento (VE)</address>
+            <a class="plain-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE">Apri indicazioni <span aria-hidden="true">↗</span><span class="sr-only"> per San Michele al Tagliamento</span></a>
+          </article>
+          <article class="location" id="portogruaro">
+            <h3>Portogruaro</h3>
+            <address>Via Canaletto 3A<br>30026 Portogruaro (VE)</address>
+            <a class="plain-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Canaletto+3A,+30026+Portogruaro+VE">Apri indicazioni <span aria-hidden="true">↗</span><span class="sr-only"> per Portogruaro</span></a>
+          </article>
       </div>
     </section>
 
-    <div class="flow flow-booking" data-flow aria-hidden="true"><canvas></canvas></div>
+    <aside class="partner wrapper" aria-labelledby="danza" data-reveal>
+      <img src="assets/img/danza.webp" width="800" height="1067" alt="Allieve della Ballerina Dance Academy durante un esercizio alla sbarra" loading="lazy" decoding="async">
+      <div>
+        <h2 id="danza">Ballerina Dance Academy</h2>
+        <p>A San Michele al Tagliamento trovi anche la scuola di danza, con corsi di avviamento, Modern e Modern adulti.</p>
+        <a class="plain-link" href="../ballerina-dance-academy/">Visita la scuola di danza <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <div class="flow flow-dark" data-flow aria-hidden="true"><canvas></canvas></div>
     <section class="booking" id="contatti">
       <div class="wrapper booking-layout" data-reveal>
-        <h2>Contatti e <em>prenotazioni</em></h2>
+        <div>
+          <h2>Informazioni e <em>prenotazioni</em></h2>
+          <p>Per scegliere una lezione o confermare sede e disponibilità, contatta lo studio.</p>
+        </div>
         <div class="booking-actions">
-          <a class="pill pill-light" href="tel:+393518854534">+39 351 885 4534 <span aria-hidden="true">↗</span></a>
-          <a class="plain-link" href="mailto:info@aryafitnessstudio.com">info@aryafitnessstudio.com</a>
+          <a class="pill pill-light" href="contatti/">Contatta Arya <span aria-hidden="true">↗</span></a>
+          <a class="plain-link" href="tel:+393518854534">Chiama +39 351 885 4534</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrapper footer-inner">
-      <a class="brand" href="#top"><img src="assets/img/logo-ink.svg" alt="Arya Fitness Studio, torna all’inizio" width="160" height="43" loading="lazy"></a>
-      <nav aria-label="Altri link">
-        <a href="https://www.instagram.com/aryafitnessstudio/">Instagram</a>
-        <a href="https://www.facebook.com/aryafitnessstudio/">Facebook</a>
-        <a href="../ballerina-dance-academy/">Ballerina Dance Academy <span aria-hidden="true">↗</span></a>
-      </nav>
+    <div class="wrapper">
+      <div class="footer-top">
+        <a class="brand" href="./"><img src="assets/img/logo-ink.svg" alt="Arya Fitness Studio, home" width="172" height="46" loading="lazy"></a>
+        <nav aria-label="Navigazione di fondo pagina">
+          <a href="corsi/">I corsi</a>
+          <a href="corsi/#orari">Orari</a>
+          <a href="contatti/">Contatti</a>
+          <a href="../ballerina-dance-academy/">Ballerina Dance Academy <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <nav aria-label="Social">
+          <a href="https://www.instagram.com/aryafitnessstudio/">Instagram</a>
+          <a href="https://www.facebook.com/aryafitnessstudio/">Facebook</a>
+        </nav>
+        <nav aria-label="Informative dello studio">
+          <a href="https://www.iubenda.com/privacy-policy/83702809">Privacy</a>
+          <a href="https://www.iubenda.com/privacy-policy/83702809/cookie-policy">Cookie</a>
+        </nav>
+      </div>
     </div>
   </footer>
 </body>
