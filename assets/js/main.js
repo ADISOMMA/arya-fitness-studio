@@ -1,25 +1,24 @@
 const menu = document.querySelector("[data-menu]");
 
 if (menu) {
-  const menuButton = menu.querySelector("summary");
+  const toggle = menu.querySelector("summary");
 
   menu.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
+    const link = event.target.closest("a[href^='#']");
     if (!link) return;
 
     menu.open = false;
-
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) {
-      section.setAttribute("tabindex", "-1");
-      section.focus({ preventScroll: true });
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
     }
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.open) {
       menu.open = false;
-      menuButton.focus();
+      toggle.focus();
     }
   });
 
@@ -28,17 +27,15 @@ if (menu) {
   });
 }
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("revealed");
-        observer.unobserve(entry.target);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (isIntersecting) {
+        target.classList.add("has-entered");
+        reveal.unobserve(target);
       }
     }
-  }, { threshold: 0.13 });
+  }, { threshold: 0.12 });
 
-  document.querySelectorAll("[data-reveal]").forEach((item) => observer.observe(item));
+  document.querySelectorAll("[data-reveal]").forEach((item) => reveal.observe(item));
 }
