@@ -6,7 +6,7 @@
   <title>Arya Fitness Studio | Sedi e contatti</title>
   <meta name="description" content="Indirizzi e contatti di Arya Fitness Studio a San Michele al Tagliamento e Portogruaro.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#e9dcc7">
+  <meta name="theme-color" content="#e8d8bc">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Arya Fitness Studio | Sedi e contatti">
@@ -27,8 +27,8 @@
 
     body {
       margin: 0;
-      background: #e9dcc7;
-      color: #4a2e24;
+      background: #e8d8bc;
+      color: #432a20;
       font: 500 1rem/1.5 Manrope, system-ui, sans-serif;
     }
 
@@ -44,57 +44,64 @@
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-rows: 1fr auto;
-      justify-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(11rem, 1fr);
       min-block-size: 100vh;
       min-block-size: 100svh;
-      padding-inline: 1.125rem;
       overflow: clip;
+      background: radial-gradient(ellipse at 75% 14%, #fff3da, #e8d8bc 50%, #c6b294 100%);
       text-align: center;
     }
 
-    .photo, .photo img {
+    .photo {
+      position: relative;
+      grid-area: 2 / 1;
+      margin-block-start: -2rem;
+    }
+
+    .photo img {
       position: absolute;
       inset: 0;
       inline-size: 100%;
       block-size: 100%;
-    }
-
-    .photo { z-index: -2; }
-
-    .photo img {
       object-fit: cover;
-      object-position: 54% center;
+      object-position: 54% 62%;
+      mask-image: linear-gradient(to bottom, transparent, #000 clamp(4rem, 12vh, 7rem));
     }
 
     .details {
       position: relative;
-      align-self: center;
-      inline-size: min(100%, 37rem);
-      padding-block: clamp(2.5rem, 9svh, 5rem);
+      z-index: 1;
+      grid-area: 1 / 1;
+      justify-self: center;
+      inline-size: min(100%, 41rem);
+      padding: clamp(1.3rem, 4.8svh, 3.5rem) .875rem .5rem;
     }
 
-    .details::before {
-      position: absolute;
-      z-index: -1;
-      inset: -10% -55%;
-      background: radial-gradient(ellipse closest-side at center, #fff8edf7 32%, #fff8edf0 49%, #fff8edc4 66%, #fff8ed55 83%, #fff8ed00 100%);
-      content: "";
-      pointer-events: none;
-    }
-
-    h1 { margin: 0 0 clamp(1.75rem, 5svh, 3rem); }
+    h1 { margin: 0 0 .85rem; }
 
     h1 img {
       display: block;
-      inline-size: clamp(13rem, 48vw, 23rem);
+      inline-size: clamp(13rem, 63vw, 21rem);
       max-inline-size: 100%;
       block-size: auto;
       margin-inline: auto;
       filter: invert(17%) sepia(24%) saturate(1046%) hue-rotate(331deg) brightness(94%) contrast(89%);
     }
 
-    .locations, .channels, .social {
+    .booking { margin-block-end: .6rem; }
+
+    .booking-label {
+      margin: 0;
+      font-size: .6875rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .booking .contact { font-size: clamp(1.1rem, 4.6vw, 1.35rem); }
+
+    .locations, .social {
       margin: 0;
       padding: 0;
       list-style: none;
@@ -108,16 +115,25 @@
     .locations li + li { border-inline-start: 1px solid #68413140; }
 
     .location {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1.125rem minmax(0, 1fr);
       align-items: center;
-      gap: .15rem;
-      padding: .2rem .4rem;
+      column-gap: .45rem;
+      inline-size: fit-content;
+      min-block-size: 2.75rem;
+      margin-inline: auto;
+      padding-inline-end: 1.575rem;
     }
 
-    .location-name { font-weight: 800; }
+    .location-name {
+      font-weight: 800;
+      line-height: 1.3;
+    }
 
-    .street { font-size: .9375rem; }
+    .street {
+      grid-column: 2;
+      font-size: .875rem;
+    }
 
     .location, .contact, .social a, .privacy { text-decoration: none; }
 
@@ -126,28 +142,28 @@
       text-underline-offset: .2em;
     }
 
-    .location svg { margin-block-end: .25rem; }
-
-    .channels {
+    .direct {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 0 1.4rem;
-      margin-block: 1.25rem 1rem;
+      gap: .15rem .8rem;
+      margin-block-start: .55rem;
     }
 
     .contact {
       display: inline-flex;
       align-items: center;
-      gap: .55rem;
+      gap: .4rem;
       min-block-size: 2.75rem;
+      font-size: .875rem;
       font-weight: 700;
     }
 
     .social {
       display: flex;
       justify-content: center;
-      gap: .65rem;
+      gap: .25rem;
     }
 
     .social a {
@@ -155,13 +171,17 @@
       place-items: center;
       inline-size: 2.75rem;
       block-size: 2.75rem;
-      border: 1px solid #68413165;
+      border: 1px solid #68413159;
       border-radius: 50%;
+      background: #fff8ed40;
     }
 
     .social a:hover { background: #fff8ed; }
 
     .privacy {
+      position: relative;
+      grid-area: 2 / 1;
+      place-self: end center;
       display: grid;
       place-items: center;
       min-block-size: 2.75rem;
@@ -173,48 +193,87 @@
       font-weight: 700;
     }
 
-    @media (max-width: 39rem) {
+    @media (max-width: 33rem) {
       .locations {
         grid-template-columns: 1fr;
-        justify-items: center;
-        gap: .8rem;
+        gap: .3rem;
       }
 
       .locations li + li { border-inline-start: 0; }
 
-      .location {
-        display: grid;
-        grid-template-columns: 1.125rem 1fr;
-        column-gap: .45rem;
-        inline-size: fit-content;
+      .photo img { object-position: 54% bottom; }
+    }
+
+    @media (min-width: 43rem) and (min-aspect-ratio: 2/1),
+           (min-width: 35rem) and (min-aspect-ratio: 7/4) and (max-height: 30rem) {
+      .poster {
+        grid-template-columns: minmax(15rem, .85fr) minmax(0, 1.15fr);
+        grid-template-rows: minmax(18rem, 1fr);
       }
 
-      .location .street { grid-column: 2; }
-
-      .location svg {
+      .details {
         align-self: center;
-        margin: 0;
+        padding-block: 1.5rem;
       }
 
-      .locations li { padding-inline-end: 1.575rem; }
-
-      .channels {
-        flex-direction: column;
-        align-items: center;
-        margin-block: .9rem .7rem;
+      .locations {
+        grid-template-columns: 1fr;
+        gap: .3rem;
       }
+
+      .locations li + li { border-inline-start: 0; }
+
+      .photo {
+        grid-area: 1 / 2;
+        margin-block-start: 0;
+        margin-inline-start: -2rem;
+      }
+
+      .photo img {
+        object-position: center 60%;
+        mask-image: linear-gradient(to right, transparent, #000 clamp(4rem, 8vw, 9rem));
+      }
+
+      .privacy {
+        grid-area: 1 / 2;
+        place-self: end;
+        margin-inline-end: .65rem;
+      }
+    }
+
+    @media (min-width: 35rem) and (min-aspect-ratio: 7/4) and (max-height: 25rem) {
+      .details { padding-block: .65rem; }
+      h1 { margin-block-end: .55rem; }
+      h1 img { inline-size: 11.5rem; }
+      .booking { margin-block-end: .25rem; }
+      .locations { gap: .1rem; }
+      .direct { margin-block-start: .25rem; }
+    }
+
+    @media (min-width: 35rem) and (max-width: 42rem) and (min-aspect-ratio: 7/4) and (max-height: 30rem) {
+      .poster { grid-template-columns: min(22rem, 63%) minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
   <main class="poster">
     <picture class="photo">
-      <source media="(min-aspect-ratio: 1/1)" srcset="../assets/img/sala-ampia.webp">
+      <source media="(min-aspect-ratio: 1/1) and (min-width: 42rem), (min-aspect-ratio: 1/1) and (min-height: 31rem)" srcset="../assets/img/sala-ampia.webp">
       <img src="../assets/img/hero.webp" alt="" width="1200" height="1240" fetchpriority="high">
     </picture>
 
     <div class="details">
       <h1><img src="../assets/img/logo-ink.svg" alt="Arya Fitness Studio" width="512" height="137"></h1>
+
+      <div class="booking">
+        <p class="booking-label">Informazioni e prenotazioni</p>
+        <a class="contact" href="tel:+393518854534">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6.5 3.5h2.3l1.5 4.7-2 2a14 14 0 0 0 5.5 5.5l2-2 4.7 1.5v2.3a3 3 0 0 1-3.3 3A16 16 0 0 1 3.5 6.8a3 3 0 0 1 3-3.3Z"/>
+          </svg>
+          +39 351 885 4534
+        </a>
+      </div>
 
       <ul class="locations" role="list" aria-label="Sedi">
         <li>
@@ -237,37 +296,27 @@
         </li>
       </ul>
 
-      <ul class="channels" role="list" aria-label="Contatti">
-        <li>
-          <a class="contact" href="tel:+393518854534">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M6.5 3.5h2.3l1.5 4.7-2 2a14 14 0 0 0 5.5 5.5l2-2 4.7 1.5v2.3a3 3 0 0 1-3.3 3A16 16 0 0 1 3.5 6.8a3 3 0 0 1 3-3.3Z"/>
-            </svg>
-            +39 351 885 4534
-          </a>
-        </li>
-        <li>
-          <a class="contact" href="mailto:info@aryafitnessstudio.com">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>
-            </svg>
-            info@aryafitnessstudio.com
-          </a>
-        </li>
-      </ul>
+      <div class="direct">
+        <a class="contact" href="mailto:info@aryafitnessstudio.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>
+          </svg>
+          info@aryafitnessstudio.com
+        </a>
 
-      <ul class="social" role="list" aria-label="Social">
-        <li>
-          <a href="https://www.instagram.com/aryafitnessstudio/" aria-label="Arya Fitness Studio su Instagram">
-            <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg#instagram"></use></svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.facebook.com/aryafitnessstudio/" aria-label="Arya Fitness Studio su Facebook">
-            <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg#facebook"></use></svg>
-          </a>
-        </li>
-      </ul>
+        <ul class="social" role="list" aria-label="Social">
+          <li>
+            <a href="https://www.instagram.com/aryafitnessstudio/" aria-label="Arya Fitness Studio su Instagram">
+              <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg#instagram"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/aryafitnessstudio/" aria-label="Arya Fitness Studio su Facebook">
+              <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="../assets/img/social.svg#facebook"></use></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
 
     <a class="privacy" href="../privacy/">Privacy e cookie</a>
