@@ -161,6 +161,7 @@
     }
 
     .details {
+      --contact-gap: .55rem;
       align-self: center;
       inline-size: min(100%, 36rem);
       padding-block: clamp(1rem, 3svh, 2rem);
@@ -181,7 +182,7 @@
       align-items: center;
       gap: .5rem;
       min-block-size: 2.75rem;
-      margin-block-start: .35rem;
+      margin-block-start: var(--contact-gap);
       font-size: clamp(.95rem, 2.8vw, 1.06rem);
       font-weight: 650;
       white-space: nowrap;
@@ -193,6 +194,7 @@
       inline-size: fit-content;
       max-inline-size: 100%;
       min-block-size: 2.75rem;
+      margin-block-start: var(--contact-gap);
       margin-inline: auto;
       font-size: .875rem;
       overflow-wrap: anywhere;
@@ -217,7 +219,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-block-size: 2.75rem;
+      min-block-size: 2rem;
       padding-block: .2rem;
       color: var(--muted);
       font-size: clamp(.875rem, 2.35vw, 1rem);
@@ -250,7 +252,7 @@
       display: flex;
       justify-content: center;
       gap: .55rem;
-      margin-block-start: .75rem;
+      margin-block-start: var(--contact-gap);
     }
 
     @media (max-aspect-ratio: 1/1) {
@@ -268,10 +270,9 @@
     }
 
     @media (orientation: landscape) and (max-height: 28rem) {
-      .details { padding-block: .65rem; }
+      .details { --contact-gap: .35rem; padding-block: .65rem; }
       h1 { margin-block-end: .55rem; }
       h1 img { inline-size: min(100%, 20rem); }
-      .social { margin-block-start: .3rem; }
     }
   </style>
 </head>
