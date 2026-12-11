@@ -146,8 +146,9 @@ if (courseIndex) {
 }
 
 const request = document.querySelector("[data-request]");
+const callbackForm = document.querySelector("[data-callback-form]");
 
-if (request) {
+if (callbackForm) {
   const courseNames = new Map([
     ["reformer", "Pilates Reformer"],
     ["matwork", "Pilates Matwork"],
@@ -155,13 +156,55 @@ if (request) {
     ["total-body", "Total Body"],
     ["posturale", "Ginnastica Posturale"]
   ]);
-  const course = courseNames.get(new URLSearchParams(location.search).get("corso"));
+  const courseId = new URLSearchParams(location.search).get("corso");
+  const course = courseNames.get(courseId);
 
   if (course) {
+    callbackForm.elements.namedItem("course").value = courseId;
     request.textContent = `Richiesta per ${course}`;
     request.hidden = false;
     const subject = encodeURIComponent(`Disponibilità per ${course}`);
     const email = document.querySelector("[data-request-email]");
     email.href = `mailto:info@aryafitnessstudio.com?subject=${subject}`;
   }
+
+  const feedback = callbackForm.querySelector("[data-callback-feedback]");
+  const draft = callbackForm.querySelector("[data-callback-draft]");
+  const nameInput = callbackForm.elements.namedItem("name");
+
+  nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
+
+  callbackForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(callbackForm);
+    const name = data.get("name").trim();
+
+    if (!name) {
+      nameInput.setCustomValidity("Inserisci nome e cognome.");
+      nameInput.reportValidity();
+      return;
+    }
+
+    const email = data.get("email").trim();
+    const phone = data.get("phone").trim();
+    const selectedCourse = courseNames.get(data.get("course"));
+    const message = data.get("message").trim();
+    const subject = selectedCourse ? `Richiesta di ricontatto · ${selectedCourse}` : "Richiesta di ricontatto";
+    const body = [
+      "Buongiorno, vorrei essere ricontattata/o da Arya Fitness Studio.",
+      "",
+      `Nome e cognome: ${name}`,
+      `Email: ${email}`,
+      ...(phone ? [`Telefono: ${phone}`] : []),
+      ...(selectedCourse ? [`Corso: ${selectedCourse}`] : []),
+      ...(message ? ["", message] : [])
+    ].join("\r\n");
+
+    draft.href = `mailto:info@aryafitnessstudio.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    draft.hidden = false;
+    feedback.textContent = "Email preparata. Controlla il messaggio e invialo dalla tua app di posta.";
+    draft.click();
+  });
+
+  callbackForm.hidden = false;
 }

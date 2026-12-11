@@ -44,12 +44,12 @@
   </header>
 
   <main id="main">
-    <section class="contact-hero" id="scrivici" aria-labelledby="titolo">
+    <section class="contact-hero" aria-labelledby="titolo">
       <div class="wrapper contact-layout">
         <div>
-          <p class="eyebrow" data-request hidden></p>
           <h1 id="titolo">Contatti e <em>prenotazioni</em></h1>
           <p>Chiedi la disponibilità di una lezione, conferma la sede o concorda un appuntamento per il Reformer.</p>
+          <a class="pill contact-cta" href="#scrivici">Lascia i tuoi recapiti <span aria-hidden="true">↓</span></a>
           <div class="contact-methods">
             <article>
               <h2>Telefono</h2>
@@ -59,9 +59,12 @@
             <article>
               <h2>Email</h2>
               <a class="plain-link email" href="mailto:info@aryafitnessstudio.com?subject=Richiesta%20informazioni" data-request-email>info@aryafitnessstudio.com</a>
-              <a class="plain-link" href="https://aryafitnessstudio.com/contatti/#wpcf7-f1979-p1964-o1">Apri il modulo sul sito ufficiale <span aria-hidden="true">↗</span></a>
             </article>
           </div>
+          <nav class="social-links" aria-label="Segui Arya Fitness Studio">
+            <a href="https://www.instagram.com/aryafitnessstudio/">Instagram <span aria-hidden="true">↗</span></a>
+            <a href="https://www.facebook.com/aryafitnessstudio/">Facebook <span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
         <figure class="contact-photo">
           <img src="../assets/img/reception.jpg" width="768" height="1024" alt="La reception di Arya Fitness Studio" fetchpriority="high">
@@ -70,6 +73,49 @@
     </section>
 
     <div class="flow flow-paper" data-flow aria-hidden="true"><canvas></canvas></div>
+    <section class="section wrapper callback-layout" id="scrivici" aria-labelledby="callback-title">
+      <div class="callback-copy">
+        <p class="eyebrow" data-request hidden></p>
+        <h2 id="callback-title">Fatti <em>ricontattare</em></h2>
+        <p>Inserisci i tuoi recapiti. Il modulo prepara un’email per Arya Fitness Studio, da inviare dalla tua app di posta.</p>
+        <p>Per inviare la richiesta direttamente dal browser, usa il modulo ufficiale.</p>
+        <a class="plain-link" href="https://aryafitnessstudio.com/#gdlr-core-shape-divider-1">Apri il modulo ufficiale <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="callback-card">
+        <form data-callback-form hidden>
+          <div class="callback-fields">
+            <label>Nome e cognome
+              <input name="name" autocomplete="name" required maxlength="100">
+            </label>
+            <label>Email
+              <input name="email" type="email" autocomplete="email" required maxlength="120">
+            </label>
+            <label>Telefono <span>(facoltativo)</span>
+              <input name="phone" type="tel" autocomplete="tel" maxlength="35">
+            </label>
+            <label>Corso <span>(facoltativo)</span>
+              <select name="course">
+                <option value="">Scegli un corso</option>
+                <option value="reformer">Pilates Reformer</option>
+                <option value="matwork">Pilates Matwork</option>
+                <option value="flexibility">Flexibility</option>
+                <option value="total-body">Total Body</option>
+                <option value="posturale">Ginnastica Posturale</option>
+              </select>
+            </label>
+            <label class="callback-message">Messaggio <span>(facoltativo)</span>
+              <textarea name="message" rows="3" maxlength="700"></textarea>
+            </label>
+          </div>
+          <p class="callback-privacy"><a href="https://www.iubenda.com/privacy-policy/83702809" target="_blank" rel="noopener">Informativa privacy di Arya <span aria-hidden="true">↗</span></a></p>
+          <button type="submit" class="pill">Prepara l’email <span aria-hidden="true">↗</span></button>
+          <p class="callback-feedback" role="status" data-callback-feedback></p>
+          <a class="plain-link" data-callback-draft hidden>Riapri l’email <span aria-hidden="true">↗</span></a>
+        </form>
+        <noscript><p>Per lasciare i tuoi recapiti, <a href="https://aryafitnessstudio.com/#gdlr-core-shape-divider-1">apri il modulo ufficiale di Arya</a>.</p></noscript>
+      </div>
+    </section>
+
     <section class="section wrapper" id="sedi">
       <div class="section-head" data-reveal>
         <h2>Come <em>raggiungerci</em></h2>
